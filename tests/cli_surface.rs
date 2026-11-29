@@ -26,8 +26,8 @@ use std::path::{Path, PathBuf};
 use cavalry::pyjson::{self, Value};
 use common::{run_cli, temp_dir};
 
-const EXPECTED_CASES: usize = 531;
-const EXPECTED_ORACLE_CASES: usize = 495;
+const EXPECTED_CASES: usize = 544;
+const EXPECTED_ORACLE_CASES: usize = 508;
 const EXPECTED_CLAP_CASES: usize = 36;
 
 fn string(value: &Value) -> &str {
