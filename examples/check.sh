@@ -34,7 +34,8 @@ echo '{"record":"fox-001","class":"prompt-rephrase"}' > "$scratch/confirm.json"
 "$cavalry" capture --fixtures fixtures "$scratch/fox-001.json" "$scratch/review.jsonl" > /dev/null
 "$cavalry" queue "$scratch/review.jsonl" | grep -q 'awaiting confirmation as prompt-rephrase$' || fail "fixture capture did not propose prompt-rephrase"
 [ "$("$cavalry" confirm "$scratch/confirm.json" "$scratch/review.jsonl")" = "confirmed fox-001 as prompt-rephrase" ] || fail "confirm"
-[ -z "$("$cavalry" queue "$scratch/review.jsonl")" ] || fail "queue not empty after confirm"
+after="$("$cavalry" queue "$scratch/review.jsonl")" || fail "queue exited non zero after confirm"
+[ -z "$after" ] || fail "queue not empty after confirm"
 echo "ok fixture capture, confirm, and an empty queue"
 
 echo "all example checks passed"

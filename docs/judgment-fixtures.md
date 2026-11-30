@@ -58,4 +58,4 @@ fox-003 unclassified run-synthetic-203 2026-01-08T13:00:00Z The number was expla
 
 The stored record keeps the keyword class in `rescue_class` and carries the judgment beside it in `proposed_class` and `quality_flag`.
 
-Since `new-class` names no class on the books, a reviewer settles a record like this one by adding a class to [cavalry/classes.json](../cavalry/classes.json) or by confirming it as `unclassified`.
+Since `new-class` names no class on the books, a confirmation cannot name it. A reviewer either confirms the record as `unclassified`, or adds a class to [cavalry/classes.json](../cavalry/classes.json) and then runs `cavalry confirm` naming that class. Adding the class alone leaves the record in the queue until a confirmation entry settles it.

@@ -18,7 +18,7 @@ A records file is a book of rescues, one JSON object per line. Cavalry appends t
 | `occurred_at` | When it happened, in the form `2026-01-05T09:30:00Z`, the trailing `Z` optional |
 | `outcome` | What happened after the rescue |
 
-A role label starts with a lowercase letter and holds only lowercase letters, digits, and hyphens, such as `on-call-operator`. An input may also carry `corrects`, naming an earlier record it corrects. Any other field is refused.
+A role label starts with a lowercase letter and holds only lowercase letters, digits, and hyphens, such as `on-call-operator`. No field may contain a line break, since each record is stored on one line. An input may also carry `corrects`, naming an earlier record it corrects. Any other field is refused.
 
 The committed example input is [examples/rescue.json](../examples/rescue.json).
 
@@ -38,12 +38,12 @@ When the record passes, cavalry adds the fields of the review discipline and app
 | `proposed_class` | When a trusted classification judgment proposed a class |
 | `quality_flag` | When a trusted quality judgment scored the rescue below the bar, as `below-bar` |
 | `confirmed_class` | On a confirmation entry, the class the review settled |
-| `corrects` | On a confirmation entry, the id of the record it confirms |
+| `corrects` | On a captured record whose input named an earlier record it corrects, and on a confirmation entry, the id of the record it confirms |
 
 ```console
-$ ./target/debug/cavalry capture examples/rescue.json book.jsonl
+$ ./target/debug/cavalry capture examples/rescue.json stored.jsonl
 stored rec-101 as prompt-rephrase
-$ cat book.jsonl
+$ cat stored.jsonl
 {"human_action": "The operator rephrased the prompt and restarted the task", "id": "rec-101", "occurred_at": "2026-01-05T09:30:00Z", "outcome": "The task finished on the next run", "rescue_class": "prompt-rephrase", "rescued_role": "support-operator", "rescuer_kind": "human", "rescuer_role": "on-call-operator", "review_state": "unreviewed", "run_ref": "run-synthetic-101", "stalled": "The task stalled because the prompt wording sent the worker in a circle"}
 ```
 
@@ -52,12 +52,12 @@ $ cat book.jsonl
 A refused record is never written, and the command exits with status 2 and one error line. Capturing the same record twice is refused because the id is already on the books, and a rescue an automated system performed is refused at the `rescuer_kind` check.
 
 ```console
-$ ./target/debug/cavalry capture examples/rescue.json book.jsonl
+$ ./target/debug/cavalry capture examples/rescue.json refusals.jsonl
 stored rec-101 as prompt-rephrase
-$ ./target/debug/cavalry capture examples/rescue.json book.jsonl
+$ ./target/debug/cavalry capture examples/rescue.json refusals.jsonl
 error: duplicate field: id is already present
 $ sed 's/"rescuer_kind":"human"/"rescuer_kind":"automatic"/' examples/rescue.json > automatic.json
-$ ./target/debug/cavalry capture automatic.json other.jsonl
+$ ./target/debug/cavalry capture automatic.json automatic.jsonl
 error: invalid field: rescuer_kind must be human
 ```
 

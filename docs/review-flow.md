@@ -62,9 +62,9 @@ A refused confirmation writes nothing and exits with status 2.
 - The `new-class` label a judgment may propose names no class on the books, so a confirmation cannot settle on it. Adding a class is a change to [cavalry/classes.json](../cavalry/classes.json).
 
 ```console
-$ ./target/debug/cavalry capture examples/rescue.json book.jsonl
+$ ./target/debug/cavalry capture examples/rescue.json unreviewed.jsonl
 stored rec-101 as prompt-rephrase
 $ echo '{"record":"rec-101","class":"prompt-rephrase"}' > confirm.json
-$ ./target/debug/cavalry confirm confirm.json book.jsonl
+$ ./target/debug/cavalry confirm confirm.json unreviewed.jsonl
 error: record carries no proposal under review: rec-101
 ```
