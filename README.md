@@ -14,6 +14,52 @@ rec-003 manual-edit run-synthetic-003 2026-01-03T14:15:00Z The file went out wit
 rec-004 unclassified run-synthetic-004 2026-01-04T16:45:00Z The number was explained in the note and no run was changed
 ```
 
+## Try it
+
+Build from a fresh clone.
+
+```sh
+git clone https://github.com/david-engelmann/cavalry.git
+cd cavalry
+cargo build
+```
+
+Then capture the committed example rescue into a new book, see it wait in the queue, and read the proposal its class carries.
+
+```console
+$ ./target/debug/cavalry capture examples/rescue.json book.jsonl
+stored rec-101 as prompt-rephrase
+$ ./target/debug/cavalry queue book.jsonl
+rec-101 prompt-rephrase run-synthetic-101 2026-01-05T09:30:00Z The task finished on the next run awaiting review
+$ ./target/debug/cavalry propose book.jsonl
+proposal for class prompt-rephrase
+Draft a hook that checks a prompt for the wording pattern in these records before a run starts and suggests clearer wording in its place. This is a proposal only and is never applied anywhere.
+```
+
+## Scope
+
+| Cavalry does | Cavalry does not |
+| --- | --- |
+| Validate one human rescue record and append it to a records file | Edit, reorder, or delete a line already stored |
+| Classify a rescue by keyword against the versioned list in cavalry/classes.json | Perform a rescue, stop a run, or restart one |
+| Print one drafted hook or rule for each class that has records | Apply a proposal to any file or repo |
+| Read recorded judgments from a fixtures directory you supply | Call a model or reach the network |
+| Print the records that still wait for a human decision | Store a rescue whose rescuer is not a human |
+
+## Related tools
+
+- [westering](https://github.com/david-engelmann/westering) rescues stalled runs automatically on its graded ladder. Cavalry writes down only the rescues a person made.
+- [arvin](https://github.com/david-engelmann/arvin) holds the kill switch, the last rung both tools point at.
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Record format](docs/record-format.md) covers the fields a rescue carries and the checks a record must pass.
+- [Classes and proposals](docs/classes-and-proposals.md) covers keyword classification and how the proposals document counts records.
+- [Review flow](docs/review-flow.md) walks a book from capture through the queue to a confirmation.
+- [Judgment fixtures](docs/judgment-fixtures.md) covers the recorded judgment seam behind `capture --fixtures`.
+- [Examples](examples/README.md) lists the committed example files and the script that rechecks them.
+
 ## Install
 
 Cavalry is a Rust crate that builds from source with cargo.
