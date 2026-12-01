@@ -34,7 +34,7 @@ When the record passes, cavalry adds the fields of the review discipline and app
 | Field | When it is present |
 | --- | --- |
 | `rescue_class` | Always, the class the keyword rules chose or `unclassified` |
-| `review_state` | Always, one of `unreviewed`, `proposed`, or `confirmed` |
+| `review_state` | Always on a newly stored record, one of `unreviewed`, `proposed`, or `confirmed`. An older record that omits it, as every line of `examples/records.jsonl` does, is read as `unreviewed` |
 | `proposed_class` | When a trusted classification judgment proposed a class |
 | `quality_flag` | When a trusted quality judgment scored the rescue below the bar, as `below-bar` |
 | `confirmed_class` | On a confirmation entry, the class the review settled |
